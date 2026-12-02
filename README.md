@@ -1,36 +1,19 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hana Studio
 
-## Getting Started
+A Next.js photography and art-direction portfolio with a password-protected editor. The included work, studio portrait, biography, and contact address are illustrative content. Replace them in the editor before publication.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use Node 22.13 or newer. Install dependencies with `npm ci`, then run `npm run dev`. Open the local URL printed by Next.js. The editor is at `/admin`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `ADMIN_PASSWORD` to a strong unique value in `.env.local` and restart the server. This workspace already has a generated local password in that file. The file is excluded from Git. A fresh checkout can copy `.env.example` to `.env.local`. Rotating the password invalidates existing sessions.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit the portfolio
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+In **Projects**, add up to eight projects, upload an image, edit its description and case study, and move it up or down. The first project is featured on arrival. Changing a project's URL slug changes its public link. In **Studio**, update the hero, biography, studio image, disciplines, email, and optional testimonial. Select **Publish changes** to make the draft visible to visitors.
 
-## Learn More
+## Production
 
-To learn more about Next.js, take a look at the following resources:
+Run `npm run build` and `npm start` on a single Node server behind HTTPS. Set `ADMIN_PASSWORD` in the host environment. Mount a writable persistent directory for `PORTFOLIO_DATA_DIR` (defaults to `./data`). Back up the entire directory, including `portfolio.json` and `uploads/`. Text changes are written atomically and the editor checks for conflicting revisions. Uploaded images are converted to WebP. Local disk storage requires a persistent volume across redeployments.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run `npm run lint` to check the source. Instrument Serif is self-hosted with its license in `public/fonts/OFL.txt`.
